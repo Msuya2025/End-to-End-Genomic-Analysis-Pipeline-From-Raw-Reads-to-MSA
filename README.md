@@ -1,14 +1,18 @@
-🧬 End-to-End Genomic Analysis Pipeline: Raw Reads to MSA
-📌 Project Objective
+markdown
 
+# 🧬 End-to-End Genomic Analysis Pipeline: From Raw Reads to MSA
+
+## 📌 Project Objective
 This repository provides a robust, modular, and automated bioinformatics pipeline designed for teaching and executing a complete genomic analysis. The pipeline takes raw Illumina paired-end sequencing reads (FASTQ) and processes them through Quality Control, Trimming, Read Alignment, Variant Calling, Consensus Generation, and Multiple Sequence Alignment (MSA).
 
 The primary goal is to demonstrate the application of strict quality standards at every step to ensure the reliability and reproducibility of downstream biological interpretations, such as outbreak tracking and phylogenetic analysis.
-📂 Directory Architecture
 
+---
+
+## 📂 Directory Architecture
 To ensure reproducibility and prevent path errors, all scripts are hardcoded to expect a standardized directory structure. Before running any scripts, verify your workspace matches this exact tree:
-text
 
+```text
 genomic_pipeline/
 │
 ├── README.md                  # This documentation
@@ -48,7 +52,7 @@ This pipeline utilizes four separate Conda environments to prevent software depe
 Run the following commands in your terminal:
 bash
 
-# 1. Environment for Quality Control
+# 1. Environment for Quality Control (FastQC & MultiQC)
 conda create -n qc_env -c bioconda -c conda-forge fastqc multiqc
 
 # 2. Environment for Read Trimming (using fastp)
@@ -57,7 +61,7 @@ conda create -n trim_env -c bioconda fastp
 # 3. Environment for Alignment (BWA & Samtools)
 conda create -n bwa_env -c bioconda bwa samtools
 
-# 4. Environment for Variant Calling & MSA
+# 4. Environment for Variant Calling, Consensus & MSA
 conda create -n variant_msa_env -c bioconda bcftools tabix bgzip mafft
 
 🚀 Execution Workflow
@@ -141,6 +145,4 @@ The final alignment (alignment.fasta) is a text-based file containing gapped seq
 
     Low Mapping Rate: If samtools flagstat (in Step 2) reports a mapping rate below 80%, check your FastQC reports. You may need to increase the stringency of your trimming parameters or ensure you are using the correct reference genome for your organism.
 
-    MAFFT Errors: Ensure you have at least two consensus FASTA files inside 02_results/05_consensus/ before running the MSA script. MAFFT will fail if it only finds one sequence.
-
-
+    MAFFT Errors: Ensure you have at least two consensus FASTA files inside 02_results/05_consensus/ before running the MSA script. MAFFT will fail if it only finds one sequence. For meaningful biological comparisons (like building a phylogenetic tree), you typically need three or more sequences.
