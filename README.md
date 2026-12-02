@@ -1,11 +1,9 @@
-markdown
-
 # 🧬 End-to-End Genomic Analysis Pipeline: From Raw Reads to MSA
 
 ## 📌 Project Objective
-This repository provides a robust, modular, and automated bioinformatics pipeline designed for teaching and executing a complete genomic analysis. The pipeline takes raw Illumina paired-end sequencing reads (FASTQ) and processes them through Quality Control, Trimming, Read Alignment, Variant Calling, Consensus Generation, and Multiple Sequence Alignment (MSA).
+This repository provides a sequencing analysis pipeline designed of executing a complete genomic analysis. The pipeline takes raw Illumina paired-end sequencing reads (FASTQ) and processes them through Quality Control, Trimming, Read Alignment, Variant Calling, Consensus Generation, and Multiple Sequence Alignment (MSA).
 
-The primary goal is to demonstrate the application of strict quality standards at every step to ensure the reliability and reproducibility of downstream biological interpretations, such as outbreak tracking and phylogenetic analysis.
+The primary goal is to demonstrate the application of quality standards at every step to ensure the reliability and reproducibility of downstream biological interpretations, such as outbreak tracking and phylogenetic analysis.
 
 ---
 
@@ -40,9 +38,7 @@ genomic_pipeline/
 │
 └── 03_logs/                   # Execution logs (optional)
 
-Quick Setup Command: (Run this in Git Bash/WSL to auto-generate the folder tree)
-bash
-
+Setup Command
 mkdir -p genomic_pipeline/{00_data/{raw_reads,reference},01_scripts,02_results/{01_qc,02_trimmed,03_alignment,04_variants,05_consensus,06_msa},03_logs}
 
 🛠️ Environment Configuration (Conda)
