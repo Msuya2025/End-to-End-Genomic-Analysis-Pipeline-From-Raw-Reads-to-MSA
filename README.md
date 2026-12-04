@@ -48,17 +48,14 @@ This pipeline utilizes four separate Conda environments to prevent software depe
 Run the following commands in your terminal:
 bash
 
-# 1. Environment for Quality Control (FastQC & MultiQC)
-conda create -n qc_env -c bioconda -c conda-forge fastqc multiqc
+# 1. Environment for Quality Control & Trimming (FastQC, MultiQC, fastp)
+conda create -n qc_env -c bioconda -c conda-forge fastqc multiqc fastp -y
 
-# 2. Environment for Read Trimming (using fastp)
-conda create -n trim_env -c bioconda fastp
+# 2. Environment for Alignment (BWA & Samtools)
+conda create -n bwa_env -c bioconda bwa samtools -y
 
-# 3. Environment for Alignment (BWA & Samtools)
-conda create -n bwa_env -c bioconda bwa samtools
-
-# 4. Environment for Variant Calling, Consensus & MSA
-conda create -n variant_msa_env -c bioconda bcftools tabix bgzip mafft
+# 3. Environment for Variant Calling & MSA (BCFtools, Tabix, MAFFT)
+conda create -n variant_msa_env -c bioconda bcftools tabix bgzip mafft -y
 
 🚀 Execution Workflow
 
