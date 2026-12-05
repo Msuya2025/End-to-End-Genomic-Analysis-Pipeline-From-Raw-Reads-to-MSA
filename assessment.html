@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genomic Analysis Pipeline Assessment</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { text-align: center; color: #2c3e50; }
+        .question-box { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .question-text { font-weight: bold; margin-bottom: 15px; }
+        .option { display: block; margin-bottom: 10px; cursor: pointer; }
+        .feedback { margin-top: 10px; padding: 10px; border-radius: 5px; display: none; font-weight: bold; }
+        .correct { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .incorrect { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .explanation { background-color: #e2e3e5; color: #383d41; border: 1px solid #d6d8db; margin-top: 10px; padding: 10px; border-radius: 5px; display: none; font-size: 0.9em;}
+        button { background-color: #3498db; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 5px; cursor: pointer; display: block; margin: 30px auto; width: 100%; max-width: 300px; font-weight: bold;}
+        button:hover { background-color: #2980b9; }
+        #score-display { text-align: center; font-size: 24px; font-weight: bold; margin-top: 20px; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); display: none; color: #2c3e50;}
+    </style>
+</head>
+<body>
+
+    <h1>📝 Genomic Analysis Pipeline Assessment</h1>
+    <p style="text-align: center;">Instructions: Select <strong>all</strong> correct options for each question. Click "Submit" at the bottom to see your score and explanations.</p>
+
+    <form id="quiz-form">
+        
+        <!-- Q1 -->
+        <div class="question-box">
+            <div class="question-text">1. Why is it necessary to run samtools sort before indexing a BAM file?</div>
+            <label class="option"><input type="checkbox" name="q1" value="A"> A. To compress the file size for storage.</label>
+            <label class="option"><input type="checkbox" name="q1" value="B"> B. Because variant callers read the genome sequentially from left to right.</label>
+            <label class="option"><input type="checkbox" name="q1" value="C"> C. To remove PCR duplicates from the dataset.</label>
+            <label class="option"><input type="checkbox" name="q1" value="D"> D. Unsorted BAM files can cause downstream software to crash.</label>
+            <div class="feedback" id="feedback-q1"></div><div class="explanation" id="explain-q1"><strong>Rationale:</strong> Variant callers read left to right (B). Unsorted files crash software (D). Sorting doesn't compress (A) or remove duplicates (C).</div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-box">
+            <div class="question-text">2. What is the primary purpose of the ILLUMINACLIP parameter in Trimmomatic?</div>
+            <label class="option"><input type="checkbox" name="q2" value="A"> A. To remove low-quality bases at the start of a read.</label>
+            <label class="option"><input type="checkbox" name="q2" value="B"> B. To scan the read with a sliding window.</label>
+            <label class="option"><input type="checkbox" name="q2" value="C"> C. To identify and cut out sequencing adapter sequences.</label>
+            <label class="option"><input type="checkbox" name="q2" value="D"> D. To filter out reads that are shorter than a specified length.</label>
+            <div class="feedback" id="feedback-q2"></div><div class="explanation" id="explain-q2"><strong>Rationale:</strong> ILLUMINACLIP targets and cuts adapter sequences (C).</div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-box">
+            <div class="question-text">3. You run bcftools filter -e 'QUAL<30 || DP<10'. What variants will be removed?</div>
+            <label class="option"><input type="checkbox" name="q3" value="A"> A. Variants supported by fewer than 10 reads.</label>
+            <label class="option"><input type="checkbox" name="q3" value="B"> B. Variants with a quality score below 30.</label>
+            <label class="option"><input type="checkbox" name="q3" value="C"> C. Variants that only appear in the reference genome.</label>
+            <label class="option"><input type="checkbox" name="q3" value="D"> D. Sequencing errors and false-positive mutations.</label>
+            <div class="feedback" id="feedback-q3"></div><div class="explanation" id="explain-q3"><strong>Rationale:</strong> Removes depth < 10 (A) and quality < 30 (B), removing errors (D).</div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-box">
+            <div class="question-text">4. In a Jalview Multiple Sequence Alignment, what does a column consisting of different colors represent?</div>
+            <label class="option"><input type="checkbox" name="q4" value="A"> A. A highly conserved region.</label>
+            <label class="option"><input type="checkbox" name="q4" value="B"> B. A region where a sequencing error occurred.</label>
+            <label class="option"><input type="checkbox" name="q4" value="C"> C. A variable region containing a mutation (SNP).</label>
+            <label class="option"><input type="checkbox" name="q4" value="D"> D. A gap introduced by the alignment software.</label>
+            <div class="feedback" id="feedback-q4"></div><div class="explanation" id="explain-q4"><strong>Rationale:</strong> Different colors indicate a variable region/SNP (C).</div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-box">
+            <div class="question-text">5. Why is it recommended to create separate Conda environments for QC, Alignment, and Variant Calling?</div>
+            <label class="option"><input type="checkbox" name="q5" value="A"> A. To prevent software dependency conflicts.</label>
+            <label class="option"><input type="checkbox" name="q5" value="B"> B. To ensure installing one tool doesn't break another.</label>
+            <label class="option"><input type="checkbox" name="q5" value="C"> C. Because the computer has a limited amount of RAM.</label>
+            <label class="option"><input type="checkbox" name="q5" value="D"> D. To maintain reproducibility and a clean workspace.</label>
+            <div class="feedback" id="feedback-q5"></div><div class="explanation" id="explain-q5"><strong>Rationale:</strong> Environments prevent conflicts (A, B) and maintain reproducibility (D).</div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-box">
+            <div class="question-text">6. What does the bwa index command do?</div>
+            <label class="option"><input type="checkbox" name="q6" value="A"> A. Compresses the reference genome to save disk space.</label>
+            <label class="option"><input type="checkbox" name="q6" value="B"> B. Creates a lookup table so BWA can find read locations quickly.</label>
+            <label class="option"><input type="checkbox" name="q6" value="C"> C. Converts the reference FASTA into a BAM file.</label>
+            <label class="option"><input type="checkbox" name="q6" value="D"> D. Prepares the reference so it doesn't have to be rebuilt for every new sample.</label>
+            <div class="feedback" id="feedback-q6"></div><div class="explanation" id="explain-q6"><strong>Rationale:</strong> Creates a lookup table (B) and only needs to be run once (D).</div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-box">
+            <div class="question-text">7. Which of the following indicate a problem in a FastQC report?</div>
+            <label class="option"><input type="checkbox" name="q7" value="A"> A. Per-Base Sequence Quality dropping below Phred 20.</label>
+            <label class="option"><input type="checkbox" name="q7" value="B"> B. High levels of sequence duplication.</label>
+            <label class="option"><input type="checkbox" name="q7" value="C"> C. A perfectly smooth, flat coverage line across the genome.</label>
+            <label class="option"><input type="checkbox" name="q7" value="D"> D. Skewed GC content compared to the expected genome.</label>
+            <div class="feedback" id="feedback-q7"></div><div class="explanation" id="explain-q7"><strong>Rationale:</strong> Low Phred (A), high duplication (B), and skewed GC (D) are red flags.</div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-box">
+            <div class="question-text">8. What is the function of bcftools mpileup?</div>
+            <label class="option"><input type="checkbox" name="q8" value="A"> A. It aligns raw FASTQ reads to the reference genome.</label>
+            <label class="option"><input type="checkbox" name="q8" value="B"> B. It calculates the depth and quality of reads at every position.</label>
+            <label class="option"><input type="checkbox" name="q8" value="C"> C. It is the first step in the variant calling process.</label>
+            <label class="option"><input type="checkbox" name="q8" value="D"> D. It generates the final Multiple Sequence Alignment.</label>
+            <div class="feedback" id="feedback-q8"></div><div class="explanation" id="explain-q8"><strong>Rationale:</strong> Calculates depth/quality (B) as the first step of calling (C).</div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question-box">
+            <div class="question-text">9. You run samtools flagstat and see a mapping rate of 15%. What are the likely causes?</div>
+            <label class="option"><input type="checkbox" name="q9" value="A"> A. You forgot to sort the BAM file.</label>
+            <label class="option"><input type="checkbox" name="q9" value="B"> B. You used the wrong reference genome.</label>
+            <label class="option"><input type="checkbox" name="q9" value="C"> C. You forgot to index the VCF file.</label>
+            <label class="option"><input type="checkbox" name="q9" value="D"> D. The raw reads were highly contaminated.</label>
+            <div class="feedback" id="feedback-q9"></div><div class="explanation" id="explain-q9"><strong>Rationale:</strong> Wrong reference (B) or contaminated reads (D).</div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question-box">
+            <div class="question-text">10. Why do we need to run bcftools consensus before MSA?</div>
+            <label class="option"><input type="checkbox" name="q10" value="A"> A. MAFFT requires full FASTA genomes, not VCF files.</label>
+            <label class="option"><input type="checkbox" name="q10" value="B"> B. To apply mutations to the reference and create a complete sample genome.</label>
+            <label class="option"><input type="checkbox" name="q10" value="C"> C. To calculate the mapping quality of the reads.</label>
+            <label class="option"><input type="checkbox" name="q10" value="D"> D. To compress the VCF file.</label>
+            <div class="feedback" id="feedback-q10"></div><div class="explanation" id="explain-q10"><strong>Rationale:</strong> MAFFT needs FASTA (A). Consensus applies mutations (B).</div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question-box">
+            <div class="question-text">11. What is the main difference between Read Alignment and Multiple Sequence Alignment (MSA)?</div>
+            <label class="option"><input type="checkbox" name="q11" value="A"> A. Read alignment maps short reads to a reference; MSA aligns multiple full genomes.</label>
+            <label class="option"><input type="checkbox" name="q11" value="B"> B. Read alignment finds where reads belong; MSA finds conserved regions and evolutionary relationships.</label>
+            <label class="option"><input type="checkbox" name="q11" value="C"> C. Read alignment uses BWA; MSA uses tools like MAFFT.</label>
+            <label class="option"><input type="checkbox" name="q11" value="D"> D. Read alignment produces a VCF; MSA produces a BAM.</label>
+            <div class="feedback" id="feedback-q11"></div><div class="explanation" id="explain-q11"><strong>Rationale:</strong> Read alignment maps short reads to one reference (A, B) using BWA (C).</div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="question-box">
+            <div class="question-text">12. What happens during the SLIDINGWINDOW step in read trimming?</div>
+            <label class="option"><input type="checkbox" name="q12" value="A"> A. The software scans the read and cuts it where average quality drops.</label>
+            <label class="option"><input type="checkbox" name="q12" value="B"> B. It ensures only high-confidence bases are used for alignment.</label>
+            <label class="option"><input type="checkbox" name="q12" value="C"> C. It maps the read directly to the reference genome.</label>
+            <label class="option"><input type="checkbox" name="q12" value="D"> D. It calls variants directly from the raw FASTQ file.</label>
+            <div class="feedback" id="feedback-q12"></div><div class="explanation" id="explain-q12"><strong>Rationale:</strong> Scans and cuts where quality drops (A) so only high-quality bases go to alignment (B).</div>
+        </div>
+
+        <!-- Q13 -->
+        <div class="question-box">
+            <div class="question-text">13. What is the primary biological purpose of performing Quality Control (QC)?</div>
+            <label class="option"><input type="checkbox" name="q13" value="A"> A. To directly generate the final consensus genome.</label>
+            <label class="option"><input type="checkbox" name="q13" value="B"> B. To ensure data validity and prevent "garbage in, garbage out."</label>
+            <label class="option"><input type="checkbox" name="q13" value="C"> C. To identify adapter sequences and low-quality bases.</label>
+            <label class="option"><input type="checkbox" name="q13" value="D"> D. To build a phylogenetic tree.</label>
+            <div class="feedback" id="feedback-q13"></div><div class="explanation" id="explain-q13"><strong>Rationale:</strong> Ensures validity (B) and identifies adapters/low quality (C).</div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="question-box">
+            <div class="question-text">14. What does the samtools index command do?</div>
+            <label class="option"><input type="checkbox" name="q14" value="A"> A. Sorts the BAM file by genomic position.</label>
+            <label class="option"><input type="checkbox" name="q14" value="B"> B. Creates a pointer file that allows fast random access to the BAM file.</label>
+            <label class="option"><input type="checkbox" name="q14" value="C"> C. Converts the BAM file back to FASTQ.</label>
+            <label class="option"><input type="checkbox" name="q14" value="D"> D. Compresses the BAM file.</label>
+            <div class="feedback" id="feedback-q14"></div><div class="explanation" id="explain-q14"><strong>Rationale:</strong> Creates a pointer file for fast random access (B).</div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="question-box">
+            <div class="question-text">15. Which of the following are true about the 03_variant_calling.sh script in our pipeline?</div>
+            <label class="option"><input type="checkbox" name="q15" value="A"> A. It requires the BAM files from the alignment step.</label>
+            <label class="option"><input type="checkbox" name="q15" value="B"> B. It outputs compressed VCF files (vcf.gz).</label>
+            <label class="option"><input type="checkbox" name="q15" value="C"> C. It requires the mafft software to run.</label>
+            <label class="option"><input type="checkbox" name="q15" value="D"> D. It uses tabix to index the VCF files.</label>
+            <div class="feedback" id="feedback-q15"></div><div class="explanation" id="explain-q15"><strong>Rationale:</strong> Requires BAM (A), outputs VCF (B), uses tabix (D).</div>
+        </div>
+
+        <!-- Q16 -->
+        <div class="question-box">
+            <div class="question-text">16. What does a Phred score of 20 (Q20) mean in sequencing data?</div>
+            <label class="option"><input type="checkbox" name="q16" value="A"> A. There is a 1 in 20 chance the base call is incorrect.</label>
+            <label class="option"><input type="checkbox" name="q16" value="B"> B. There is a 1 in 100 chance the base call is incorrect.</label>
+            <label class="option"><input type="checkbox" name="q16" value="C"> C. The base is 99% accurate.</label>
+            <label class="option"><input type="checkbox" name="q16" value="D"> D. The base is 99.9% accurate.</label>
+            <div class="feedback" id="feedback-q16"></div><div class="explanation" id="explain-q16"><strong>Rationale:</strong> Q20 means a 1 in 20 chance of error (A).</div>
+        </div>
+
+        <!-- Q17 -->
+        <div class="question-box">
+            <div class="question-text">17. What is the purpose of the fastp tool in our pipeline?</div>
+            <label class="option"><input type="checkbox" name="q17" value="A"> A. To align reads to the reference.</label>
+            <label class="option"><input type="checkbox" name="q17" value="B"> B. To trim adapters and low-quality bases from raw FASTQ files.</label>
+            <label class="option"><input type="checkbox" name="q17" value="C"> C. To call variants.</label>
+            <label class="option"><input type="checkbox" name="q17" value="D"> D. To align multiple genomes.</label>
+            <div class="feedback" id="feedback-q17"></div><div class="explanation" id="explain-q17"><strong>Rationale:</strong> Trims adapters and low-quality bases (B).</div>
+        </div>
+
+        <!-- Q18 -->
+        <div class="question-box">
+            <div class="question-text">18. If you get a "command not found" error when running a script, what is the most likely cause?</div>
+            <label class="option"><input type="checkbox" name="q18" value="A"> A. You forgot to activate the correct Conda environment.</label>
+            <label class="option"><input type="checkbox" name="q18" value="B"> B. The file paths in the script are wrong.</label>
+            <label class="option"><input type="checkbox" name="q18" value="C"> C. The software is not installed in the active environment.</label>
+            <label class="option"><input type="checkbox" name="q18" value="D"> D. Your computer does not have enough RAM.</label>
+            <div class="feedback" id="feedback-q18"></div><div class="explanation" id="explain-q18"><strong>Rationale:</strong> Missing command usually means wrong env (A) or not installed (C).</div>
+        </div>
+
+        <!-- Q19 -->
+        <div class="question-box">
+            <div class="question-text">19. Why is it important to filter VCF files?</div>
+            <label class="option"><input type="checkbox" name="q19" value="A"> A. To remove low-quality variants and sequencing errors.</label>
+            <label class="option"><input type="checkbox" name="q19" value="B"> B. To keep only high-confidence variants.</label>
+            <label class="option"><input type="checkbox" name="q19" value="C"> C. To make the file smaller and easier to handle.</label>
+            <label class="option"><input type="checkbox" name="q19" value="D"> D. To convert the VCF into a FASTA file.</label>
+            <div class="feedback" id="feedback-q19"></div><div class="explanation" id="explain-q19"><strong>Rationale:</strong> Removes errors (A), keeps high-confidence (B), makes file smaller (C).</div>
+        </div>
+
+        <!-- Q20 -->
+        <div class="question-box">
+            <div class="question-text">20. What is the output of the mafft tool?</div>
+            <label class="option"><input type="checkbox" name="q20" value="A"> A. A BAM file showing read alignments.</label>
+            <label class="option"><input type="checkbox" name="q20" value="B"> B. A VCF file listing mutations.</label>
+            <label class="option"><input type="checkbox" name="q20" value="C"> C. A FASTA file containing the aligned sequences.</label>
+            <label class="option"><input type="checkbox" name="q20" value="D"> D. A HTML report of quality metrics.</label>
+            <div class="feedback" id="feedback-q20"></div><div class="explanation" id="explain-q20"><strong>Rationale:</strong> Outputs an aligned FASTA file (C).</div>
+        </div>
+
+        <!-- Q21 -->
+        <div class="question-box">
+            <div class="question-text">21. Which of the following are valid reasons to use a reference genome in sequencing analysis?</div>
+            <label class="option"><input type="checkbox" name="q21" value="A"> A. To provide a map for where reads belong.</label>
+            <label class="option"><input type="checkbox" name="q21" value="B"> B. To serve as a baseline for variant calling.</label>
+            <label class="option"><input type="checkbox" name="q21" value="C"> C. To replace the need for quality control.</label>
+            <label class="option"><input type="checkbox" name="q21" value="D"> D. To create a consensus genome.</label>
+            <div class="feedback" id="feedback-q21"></div><div class="explanation" id="explain-q21"><strong>Rationale:</strong> Provides a map (A), baseline (B), and allows consensus (D).</div>
+        </div>
+
+        <!-- Q22 -->
+        <div class="question-box">
+            <div class="question-text">22. What does the -Oz flag do in the bcftools call command?</div>
+            <label class="option"><input type="checkbox" name="q22" value="A"> A. It compresses the output VCF using BGZF.</label>
+            <label class="option"><input type="checkbox" name="q22" value="B"> B. It filters out low-quality variants.</label>
+            <label class="option"><input type="checkbox" name="q22" value="C"> C. It outputs the file in a compressed binary format (BAM).</label>
+            <label class="option"><input type="checkbox" name="q22" value="D"> D. It indexes the VCF file automatically.</label>
+            <div class="feedback" id="feedback-q22"></div><div class="explanation" id="explain-q22"><strong>Rationale:</strong> Compresses the VCF using BGZF (A).</div>
+        </div>
+
+        <!-- Q23 -->
+        <div class="question-box">
+            <div class="question-text">23. In our directory structure, why is 00_data/ considered immutable?</div>
+            <label class="option"><input type="checkbox" name="q23" value="A"> A. Because the files inside are read-only.</label>
+            <label class="option"><input type="checkbox" name="q23" value="B"> B. To prevent accidental overwriting or deletion of raw data.</label>
+            <label class="option"><input type="checkbox" name="q23" value="C"> C. Because it contains the final results.</label>
+            <label class="option"><input type="checkbox" name="q23" value="D"> D. Because the scripts write their outputs there.</label>
+            <div class="feedback" id="feedback-q23"></div><div class="explanation" id="explain-q23"><strong>Rationale:</strong> Prevents accidental overwriting of raw data (B).</div>
+        </div>
+
+        <!-- Q24 -->
+        <div class="question-box">
+            <div class="question-text">24. What is the purpose of tabix -p vcf?</div>
+            <label class="option"><input type="checkbox" name="q24" value="A"> A. To convert a VCF file to BAM.</label>
+            <label class="option"><input type="checkbox" name="q24" value="B"> B. To index a compressed VCF file for fast querying.</label>
+            <label class="option"><input type="checkbox" name="q24" value="C"> C. To filter variants.</label>
+            <label class="option"><input type="checkbox" name="q24" value="D"> D. To compress the VCF file.</label>
+            <div class="feedback" id="feedback-q24"></div><div class="explanation" id="explain-q24"><strong>Rationale:</strong> Indexes a compressed VCF (B).</div>
+        </div>
+
+        <!-- Q25 -->
+        <div class="question-box">
+            <div class="question-text">25. What happens if you run bwa mem without first running bwa index on the reference?</div>
+            <label class="option"><input type="checkbox" name="q25" value="A"> A. BWA will automatically index the reference.</label>
+            <label class="option"><input type="checkbox" name="q25" value="B"> B. BWA will fail to map reads because it cannot find the lookup table.</label>
+            <label class="option"><input type="checkbox" name="q25" value="C"> C. BWA will use a default human reference genome.</label>
+            <label class="option"><input type="checkbox" name="q25" value="D"> D. BWA will still align but with a higher error rate.</label>
+            <div class="feedback" id="feedback-q25"></div><div class="explanation" id="explain-q25"><strong>Rationale:</strong> Without an index, BWA fails (B).</div>
+        </div>
+
+        <!-- PART 2 STARTS HERE --> 
+        <!-- Q26 -->
+        <div class="question-box">
+            <div class="question-text">26. Which of the following are true about the run_all.sh master script?</div>
+            <label class="option"><input type="checkbox" name="q26" value="A"> A. It automatically switches between Conda environments.</label>
+            <label class="option"><input type="checkbox" name="q26" value="B"> B. It can be customized by the user to define their own environment names.</label>
+            <label class="option"><input type="checkbox" name="q26" value="C"> C. It requires manual intervention at every step.</label>
+            <label class="option"><input type="checkbox" name="q26" value="D"> D. It stops the pipeline if any step fails.</label>
+            <div class="feedback" id="feedback-q26"></div><div class="explanation" id="explain-q26"><strong>Rationale:</strong> Switches envs (A), customizable (B), stops on failure (D).</div>
+        </div>
+
+        <!-- Q27 -->
+        <div class="question-box">
+            <div class="question-text">27. What is the main purpose of MultiQC?</div>
+            <label class="option"><input type="checkbox" name="q27" value="A"> A. To trim reads.</label>
+            <label class="option"><input type="checkbox" name="q27" value="B"> B. To aggregate multiple FastQC reports into a single, consolidated view.</label>
+            <label class="option"><input type="checkbox" name="q27" value="C"> C. To align reads to a reference.</label>
+            <label class="option"><input type="checkbox" name="q27" value="D"> D. To call variants.</label>
+            <div class="feedback" id="feedback-q27"></div><div class="explanation" id="explain-q27"><strong>Rationale:</strong> Aggregates FastQC reports (B).</div>
+        </div>
+
+        <!-- Q28 -->
+        <div class="question-box">
+            <div class="question-text">28. Why is it important to check the "Properly paired" metric in samtools flagstat?</div>
+            <label class="option"><input type="checkbox" name="q28" value="A"> A. It ensures R1 and R2 reads are mapping in the correct orientation relative to each other.</label>
+            <label class="option"><input type="checkbox" name="q28" value="B"> B. It checks if the trimming step removed all adapters.</label>
+            <label class="option"><input type="checkbox" name="q28" value="C"> C. It confirms that the BAM file is sorted.</label>
+            <label class="option"><input type="checkbox" name="q28" value="D"> D. It indicates whether the reference genome is the correct one.</label>
+            <div class="feedback" id="feedback-q28"></div><div class="explanation" id="explain-q28"><strong>Rationale:</strong> Checks R1 and R2 mapping orientation (A).</div>
+        </div>
+
+        <!-- Q29 -->
+        <div class="question-box">
+            <div class="question-text">29. What is the role of bcftools consensus?</div>
+            <label class="option"><input type="checkbox" name="q29" value="A"> A. It compares two VCF files.</label>
+            <label class="option"><input type="checkbox" name="q29" value="B"> B. It creates a full FASTA genome by applying mutations to the reference.</label>
+            <label class="option"><input type="checkbox" name="q29" value="C"> C. It generates a Multiple Sequence Alignment.</label>
+            <label class="option"><input type="checkbox" name="q29" value="D"> D. It removes low-quality variants from the VCF.</label>
+            <div class="feedback" id="feedback-q29"></div><div class="explanation" id="explain-q29"><strong>Rationale:</strong> Creates a full FASTA by applying mutations (B).</div>
+        </div>
+
+        <!-- Q30 -->
+        <div class="question-box">
+            <div class="question-text">30. Which file format is typically used to store the reference genome in this pipeline?</div>
+            <label class="option"><input type="checkbox" name="q30" value="A"> A. FASTQ</label>
+            <label class="option"><input type="checkbox" name="q30" value="B"> B. VCF</label>
+            <label class="option"><input type="checkbox" name="q30" value="C"> C. FASTA</label>
+            <label class="option"><input type="checkbox" name="q30" value="D"> D. BAM</label>
+            <div class="feedback" id="feedback-q30"></div><div class="explanation" id="explain-q30"><strong>Rationale:</strong> Reference genomes are stored in FASTA format (C).</div>
+        </div>
+
+        <!-- Q31 -->
+        <div class="question-box">
+            <div class="question-text">31. Which of the following are common sources of error in read alignment?</div>
+            <label class="option"><input type="checkbox" name="q31" value="A"> A. Low-quality input reads.</label>
+            <label class="option"><input type="checkbox" name="q31" value="B"> B. Incorrect reference genome.</label>
+            <label class="option"><input type="checkbox" name="q31" value="C"> C. Forgotten bwa index.</label>
+            <label class="option"><input type="checkbox" name="q31" value="D"> D. Using fastp instead of Trimmomatic.</label>
+            <div class="feedback" id="feedback-q31"></div><div class="explanation" id="explain
