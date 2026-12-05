@@ -276,7 +276,6 @@
             <div class="feedback" id="feedback-q25"></div><div class="explanation" id="explain-q25"><strong>Rationale:</strong> Without an index, BWA fails (B).</div>
         </div>
 
-        <!-- PART 2 STARTS HERE --> 
         <!-- Q26 -->
         <div class="question-box">
             <div class="question-text">26. Which of the following are true about the run_all.sh master script?</div>
@@ -334,4 +333,251 @@
             <label class="option"><input type="checkbox" name="q31" value="B"> B. Incorrect reference genome.</label>
             <label class="option"><input type="checkbox" name="q31" value="C"> C. Forgotten bwa index.</label>
             <label class="option"><input type="checkbox" name="q31" value="D"> D. Using fastp instead of Trimmomatic.</label>
-            <div class="feedback" id="feedback-q31"></div><div class="explanation" id="explain
+            <div class="feedback" id="feedback-q31"></div><div class="explanation" id="explain-q31"><strong>Rationale:</strong> Low-quality reads (A), wrong reference (B), and missing index (C) cause errors.</div>
+        </div>
+
+        <!-- Q32 -->
+        <div class="question-box">
+            <div class="question-text">32. Why is it important to use compressed file formats like .fastq.gz, .bam, and .vcf.gz?</div>
+            <label class="option"><input type="checkbox" name="q32" value="A"> A. To save disk space.</label>
+            <label class="option"><input type="checkbox" name="q32" value="B"> B. To speed up data transfer.</label>
+            <label class="option"><input type="checkbox" name="q32" value="C"> C. To make the files unreadable for security.</label>
+            <label class="option"><input type="checkbox" name="q32" value="D"> D. To allow downstream tools (like tabix) to index and query them efficiently.</label>
+            <div class="feedback" id="feedback-q32"></div><div class="explanation" id="explain-q32"><strong>Rationale:</strong> Saves space (A), speeds transfer (B), allows indexing (D).</div>
+        </div>
+
+        <!-- Q33 -->
+        <div class="question-box">
+            <div class="question-text">33. In bcftools call, what does the -mv flag stand for?</div>
+            <label class="option"><input type="checkbox" name="q33" value="A"> A. Multi-variant calling.</label>
+            <label class="option"><input type="checkbox" name="q33" value="B"> B. Multiallelic variant caller.</label>
+            <label class="option"><input type="checkbox" name="q33" value="C"> C. Biallelic variant caller.</label>
+            <label class="option"><input type="checkbox" name="q33" value="D"> D. Variant quality mapping.</label>
+            <div class="feedback" id="feedback-q33"></div><div class="explanation" id="explain-q33"><strong>Rationale:</strong> Calls multiallelic variants (B).</div>
+        </div>
+
+        <!-- Q34 -->
+        <div class="question-box">
+            <div class="question-text">34. What does fastqc output in addition to the HTML report?</div>
+            <label class="option"><input type="checkbox" name="q34" value="A"> A. A VCF file.</label>
+            <label class="option"><input type="checkbox" name="q34" value="B"> B. A BAM file.</label>
+            <label class="option"><input type="checkbox" name="q34" value="C"> C. A zipped file containing the raw data for the report.</label>
+            <label class="option"><input type="checkbox" name="q34" value="D"> D. A text file listing all mutations.</label>
+            <div class="feedback" id="feedback-q34"></div><div class="explanation" id="explain-q34"><strong>Rationale:</strong> Outputs a zipped file with raw data (C).</div>
+        </div>
+
+        <!-- Q35 -->
+        <div class="question-box">
+            <div class="question-text">35. What does samtools view -b do?</div>
+            <label class="option"><input type="checkbox" name="q35" value="A"> A. Converts a BAM file to SAM.</label>
+            <label class="option"><input type="checkbox" name="q35" value="B"> B. Converts a SAM file to BAM.</label>
+            <label class="option"><input type="checkbox" name="q35" value="C"> C. Sorts the BAM file.</label>
+            <label class="option"><input type="checkbox" name="q35" value="D"> D. Indexes the BAM file.</label>
+            <div class="feedback" id="feedback-q35"></div><div class="explanation" id="explain-q35"><strong>Rationale:</strong> Converts SAM to BAM (B).</div>
+        </div>
+
+        <!-- Q36 -->
+        <div class="question-box">
+            <div class="question-text">36. What is a consensus genome?</div>
+            <label class="option"><input type="checkbox" name="q36" value="A"> A. A reference genome.</label>
+            <label class="option"><input type="checkbox" name="q36" value="B"> B. The complete genome sequence of a sample, including its unique mutations.</label>
+            <label class="option"><input type="checkbox" name="q36" value="C"> C. A list of all variants in a sample.</label>
+            <label class="option"><input type="checkbox" name="q36" value="D"> D. A multiple sequence alignment of several samples.</label>
+            <div class="feedback" id="feedback-q36"></div><div class="explanation" id="explain-q36"><strong>Rationale:</strong> The complete sequence of the sample with mutations (B).</div>
+        </div>
+
+        <!-- Q37 -->
+        <div class="question-box">
+            <div class="question-text">37. If a student is trying to run the pipeline but gets the error "No such file or directory" for their FASTQ files, what should they check?</div>
+            <label class="option"><input type="checkbox" name="q37" value="A"> A. That the files are placed in 00_data/raw_reads/.</label>
+            <label class="option"><input type="checkbox" name="q37" value="B"> B. That the file names match the script's expectations (e.g., _R1.fastq.gz).</label>
+            <label class="option"><input type="checkbox" name="q37" value="C"> C. That they have activated the correct Conda environment.</label>
+            <label class="option"><input type="checkbox" name="q37" value="D"> D. That the reference genome is indexed.</label>
+            <div class="feedback" id="feedback-q37"></div><div class="explanation" id="explain-q37"><strong>Rationale:</strong> Files might be missing (A) or misnamed (B).</div>
+        </div>
+
+        <!-- Q38 -->
+        <div class="question-box">
+            <div class="question-text">38. What is the primary purpose of the fastp HTML report?</div>
+            <label class="option"><input type="checkbox" name="q38" value="A"> A. To show the alignment quality.</label>
+            <label class="option"><input type="checkbox" name="q38" value="B"> B. To provide a visual summary of the trimming results.</label>
+            <label class="option"><input type="checkbox" name="q38" value="C"> C. To list the variants that were called.</label>
+            <label class="option"><input type="checkbox" name="q38" value="D"> D. To show the phylogenetic tree.</label>
+            <div class="feedback" id="feedback-q38"></div><div class="explanation" id="explain-q38"><strong>Rationale:</strong> Provides a visual summary of trimming (B).</div>
+        </div>
+
+        <!-- Q39 -->
+        <div class="question-box">
+            <div class="question-text">39. Which step in the pipeline is primarily responsible for finding genetic differences between a sample and a reference?</div>
+            <label class="option"><input type="checkbox" name="q39" value="A"> A. Quality Control.</label>
+            <label class="option"><input type="checkbox" name="q39" value="B"> B. Read Alignment.</label>
+            <label class="option"><input type="checkbox" name="q39" value="C"> C. Variant Calling.</label>
+            <label class="option"><input type="checkbox" name="q39" value="D"> D. Multiple Sequence Alignment.</label>
+            <div class="feedback" id="feedback-q39"></div><div class="explanation" id="explain-q39"><strong>Rationale:</strong> Variant calling finds the differences (C).</div>
+        </div>
+
+        <!-- Q40 -->
+        <div class="question-box">
+            <div class="question-text">40. Why might a read align to multiple places in a genome?</div>
+            <label class="option"><input type="checkbox" name="q40" value="A"> A. Because the genome contains repetitive regions.</label>
+            <label class="option"><input type="checkbox" name="q40" value="B"> B. Because the read is too short.</label>
+            <label class="option"><input type="checkbox" name="q40" value="C"> C. Because the read has low quality.</label>
+            <label class="option"><input type="checkbox" name="q40" value="D"> D. Because the BAM file is not sorted.</label>
+            <div class="feedback" id="feedback-q40"></div><div class="explanation" id="explain-q40"><strong>Rationale:</strong> Repetitive regions (A) and short reads (B) can map multiple times.</div>
+        </div>
+
+        <!-- Q41 -->
+        <div class="question-box">
+            <div class="question-text">41. What is the purpose of the -a AD,DP flag in bcftools mpileup?</div>
+            <label class="option"><input type="checkbox" name="q41" value="A"> A. To add Allele Depth and Total Depth to the INFO field.</label>
+            <label class="option"><input type="checkbox" name="q41" value="B"> B. To filter out variants.</label>
+            <label class="option"><input type="checkbox" name="q41" value="C"> C. To align reads.</label>
+            <label class="option"><input type="checkbox" name="q41" value="D"> D. To compress the output.</label>
+            <div class="feedback" id="feedback-q41"></div><div class="explanation" id="explain-q41"><strong>Rationale:</strong> Adds Allele Depth and Total Depth to INFO (A).</div>
+        </div>
+
+        <!-- Q42 -->
+        <div class="question-box">
+            <div class="question-text">42. Why is it important to have at least 3 sequences for an MSA to be biologically meaningful?</div>
+            <label class="option"><input type="checkbox" name="q42" value="A"> A. Because MAFFT requires at least 3 sequences to run.</label>
+            <label class="option"><input type="checkbox" name="q42" value="B"> B. To observe patterns of conservation and variation across multiple samples.</label>
+            <label class="option"><input type="checkbox" name="q42" value="C"> C. To build a phylogenetic tree that shows relationships.</label>
+            <label class="option"><input type="checkbox" name="q42" value="D"> D. To calculate the mapping quality.</label>
+            <div class="feedback" id="feedback-q42"></div><div class="explanation" id="explain-q42"><strong>Rationale:</strong> Multiple sequences allow observing conservation (B) and building trees (C).</div>
+        </div>
+
+        <!-- Q43 -->
+        <div class="question-box">
+            <div class="question-text">43. Which of the following are true about the 00_qc.sh script in our pipeline?</div>
+            <label class="option"><input type="checkbox" name="q43" value="A"> A. It requires the qc_env environment.</label>
+            <label class="option"><input type="checkbox" name="q43" value="B"> B. It runs fastqc on raw FASTQ files.</label>
+            <label class="option"><input type="checkbox" name="q43" value="C"> C. It runs multiqc to aggregate reports.</label>
+            <label class="option"><input type="checkbox" name="q43" value="D"> D. It outputs a BAM file.</label>
+            <div class="feedback" id="feedback-q43"></div><div class="explanation" id="explain-q43"><strong>Rationale:</strong> Requires qc_env (A), runs fastqc (B), and multiqc (C).</div>
+        </div>
+
+        <!-- Q44 -->
+        <div class="question-box">
+            <div class="question-text">44. What is the purpose of the .gitignore file?</div>
+            <label class="option"><input type="checkbox" name="q44" value="A"> A. To list files that should not be tracked by Git.</label>
+            <label class="option"><input type="checkbox" name="q44" value="B"> B. To prevent large data files from being uploaded to GitHub.</label>
+            <label class="option"><input type="checkbox" name="q44" value="C"> C. To store the reference genome.</label>
+            <label class="option"><input type="checkbox" name="q44" value="D"> D. To run the pipeline automatically.</label>
+            <div class="feedback" id="feedback-q44"></div><div class="explanation" id="explain-q44"><strong>Rationale:</strong> Ignores files not to track (A) and prevents large uploads (B).</div>
+        </div>
+
+        <!-- Q45 -->
+        <div class="question-box">
+            <div class="question-text">45. In the context of Variant Calling, what is a "filtered" VCF?</div>
+            <label class="option"><input type="checkbox" name="q45" value="A"> A. A VCF containing only high-confidence variants.</label>
+            <label class="option"><input type="checkbox" name="q45" value="B"> B. A VCF containing all raw variants including errors.</label>
+            <label class="option"><input type="checkbox" name="q45" value="C"> C. A VCF that has been converted to FASTA.</label>
+            <label class="option"><input type="checkbox" name="q45" value="D"> D. A VCF that has been aligned.</label>
+            <div class="feedback" id="feedback-q45"></div><div class="explanation" id="explain-q45"><strong>Rationale:</strong> Contains only high-confidence variants (A).</div>
+        </div>
+
+        <!-- Q46 -->
+        <div class="question-box">
+            <div class="question-text">46. Why would you run samtools flagstat after alignment?</div>
+            <label class="option"><input type="checkbox" name="q46" value="A"> A. To check the mapping rate and assess alignment quality.</label>
+            <label class="option"><input type="checkbox" name="q46" value="B"> B. To index the BAM file.</label>
+            <label class="option"><input type="checkbox" name="q46" value="C"> C. To filter the VCF.</label>
+            <label class="option"><input type="checkbox" name="q46" value="D"> D. To run Multiple Sequence Alignment.</label>
+            <div class="feedback" id="feedback-q46"></div><div class="explanation" id="explain-q46"><strong>Rationale:</strong> Checks mapping rate and quality (A).</div>
+        </div>
+
+        <!-- Q47 -->
+        <div class="question-box">
+            <div class="question-text">47. Which of the following are valid reasons for using fastp instead of Trimmomatic?</div>
+            <label class="option"><input type="checkbox" name="q47" value="A"> A. fastp is generally faster.</label>
+            <label class="option"><input type="checkbox" name="q47" value="B"> B. fastp generates a helpful HTML report automatically.</label>
+            <label class="option"><input type="checkbox" name="q47" value="C"> C. fastp can call variants.</label>
+            <label class="option"><input type="checkbox" name="q47" value="D"> D. fastp handles adapter trimming and quality filtering in one step.</label>
+            <div class="feedback" id="feedback-q47"></div><div class="explanation" id="explain-q47"><strong>Rationale:</strong> Faster (A), HTML report (B), handles both steps (D).</div>
+        </div>
+
+        <!-- Q48 -->
+        <div class="question-box">
+            <div class="question-text">48. What does the bcftools call -mv command do?</div>
+            <label class="option"><input type="checkbox" name="q48" value="A"> A. It calls multiallelic variants.</label>
+            <label class="option"><input type="checkbox" name="q48" value="B"> B. It applies filters to the VCF.</label>
+            <label class="option"><input type="checkbox" name="q48" value="C"> C. It generates a BAM file.</label>
+            <label class="option"><input type="checkbox" name="q48" value="D"> D. It aligns reads.</label>
+            <div class="feedback" id="feedback-q48"></div><div class="explanation" id="explain-q48"><strong>Rationale:</strong> Calls multiallelic variants (A).</div>
+        </div>
+
+        <!-- Q49 -->
+        <div class="question-box">
+            <div class="question-text">49. If your run_all.sh script fails at Step 2 (Alignment), what is the correct order of troubleshooting?</div>
+            <label class="option"><input type="checkbox" name="q49" value="A"> A. Check if the BAM files were created.</label>
+            <label class="option"><input type="checkbox" name="q49" value="B"> B. Check if the trimmed FASTQ files exist.</label>
+            <label class="option"><input type="checkbox" name="q49" value="C"> C. Check if the bwa_env environment is activated.</label>
+            <label class="option"><input type="checkbox" name="q49" value="D"> D. All of the above.</label>
+            <div class="feedback" id="feedback-q49"></div><div class="explanation" id="explain-q49"><strong>Rationale:</strong> All checks are necessary (D).</div>
+        </div>
+
+        <!-- Q50 -->
+        <div class="question-box">
+            <div class="question-text">50. What is the final output of the entire pipeline we built?</div>
+            <label class="option"><input type="checkbox" name="q50" value="A"> A. A VCF file.</label>
+            <label class="option"><input type="checkbox" name="q50" value="B"> B. A BAM file.</label>
+            <label class="option"><input type="checkbox" name="q50" value="C"> C. A Multiple Sequence Alignment (alignment.fasta).</label>
+            <label class="option"><input type="checkbox" name="q50" value="D"> D. A FastQC report.</label>
+            <div class="feedback" id="feedback-q50"></div><div class="explanation" id="explain-q50"><strong>Rationale:</strong> The final output is the MSA (C).</div>
+        </div>
+
+        <button type="button" onclick="calculateScore()">Submit and Check Answers</button>
+    </form>
+
+    <div id="score-display"></div>
+
+    <script>
+        function calculateScore() {
+            let score = 0;
+            let totalQuestions = 50; 
+
+            const answers = {
+                q1: ['B', 'D'], q2: ['C'], q3: ['A', 'B', 'D'], q4: ['C'], q5: ['A', 'B', 'D'],
+                q6: ['B', 'D'], q7: ['A', 'B', 'D'], q8: ['B', 'C'], q9: ['B', 'D'], q10: ['A', 'B'],
+                q11: ['A', 'B', 'C'], q12: ['A', 'B'], q13: ['B', 'C'], q14: ['B'], q15: ['A', 'B', 'D'],
+                q16: ['A'], q17: ['B'], q18: ['A', 'C'], q19: ['A', 'B', 'C'], q20: ['C'],
+                q21: ['A', 'B', 'D'], q22: ['A'], q23: ['B'], q24: ['B'], q25: ['B'],
+                q26: ['A', 'B', 'D'], q27: ['B'], q28: ['A'], q29: ['B'], q30: ['C'],
+                q31: ['A', 'B', 'C'], q32: ['A', 'B', 'D'], q33: ['B'], q34: ['C'], q35: ['B'],
+                q36: ['B'], q37: ['A', 'B'], q38: ['B'], q39: ['C'], q40: ['A', 'B'],
+                q41: ['A'], q42: ['B', 'C'], q43: ['A', 'B', 'C'], q44: ['A', 'B'], q45: ['A'],
+                q46: ['A'], q47: ['A', 'B', 'D'], q48: ['A'], q49: ['D'], q50: ['C']
+            };
+
+            for (let key in answers) {
+                let correctOptions = answers[key];
+                let selectedOptions = Array.from(document.querySelectorAll(`input[name="${key}"]:checked`)).map(cb => cb.value);
+                
+                let feedbackDiv = document.getElementById(`feedback-${key}`);
+                let explanationDiv = document.getElementById(`explain-${key}`);
+                
+                let isCorrect = correctOptions.length === selectedOptions.length && 
+                                correctOptions.every(val => selectedOptions.includes(val));
+
+                if (isCorrect) {
+                    score++;
+                    feedbackDiv.textContent = "✅ Correct!";
+                    feedbackDiv.className = "feedback correct";
+                } else {
+                    feedbackDiv.textContent = "❌ Incorrect.";
+                    feedbackDiv.className = "feedback incorrect";
+                }
+                
+                feedbackDiv.style.display = "block";
+                explanationDiv.style.display = "block";
+            }
+
+            let scoreDisplay = document.getElementById("score-display");
+            scoreDisplay.textContent = `You scored ${score} out of ${totalQuestions}!`;
+            scoreDisplay.style.display = "block";
+            
+            scoreDisplay.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
