@@ -1,13 +1,10 @@
-markdown
-
 # 🧬 End-to-End Genomic Analysis Pipeline: From Raw Reads to MSA
 
 ## 📌 Project Objective
-This repository provides a robust, modular, and automated bioinformatics pipeline designed for executing a complete genomic analysis. The pipeline takes raw Illumina paired-end sequencing reads (FASTQ) and processes them through Quality Control, Trimming, Read Alignment, Variant Calling, Consensus Generation, and Multiple Sequence Alignment (MSA).
+This repository provides a structured collection of tools, scripts, and resources for performing a complete genomic analysis workflow. The pipeline processes raw Illumina paired-end sequencing reads (FASTQ) through a series of analytical steps, including **Quality Control (QC), Read Trimming, Read Alignment, Variant Calling, Consensus Sequence Generation, and Multiple Sequence Alignment (MSA)**. These steps facilitate the identification of genetic variations, characterization of genomic sequences, and comparison of sequences across samples.
 
 The primary goal is to demonstrate the application of quality standards at every step to ensure the reliability and reproducibility of downstream biological interpretations, such as outbreak tracking and phylogenetic analysis.
 
----
 
 ## 📂 1. Directory Architecture & Setup
 
