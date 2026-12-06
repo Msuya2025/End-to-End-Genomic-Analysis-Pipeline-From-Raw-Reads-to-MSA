@@ -14,19 +14,19 @@ To ensure reproducibility and prevent path errors, all scripts are hardcoded to 
 genomic_pipeline/
 │
 ├── README.md                  # This documentation
-├── run_all.sh                 # Master script to execute the full pipeline
-│
-├── 00_data/                   # IMMUTABLE INPUT DATA (Never edit files here)
-│   ├── raw_reads/             # Raw paired-end FASTQ files (e.g., sample_R1.fastq.gz)
-│   └── reference/             # Reference genome (reference.fasta) and optional GFF3
 │
 ├── 01_scripts/                # All executable bash scripts
+│   ├── run_all.sh             # Master script to execute the full pipeline
 │   ├── 00_qc.sh               # FastQC & MultiQC
 │   ├── 01_trimming.sh         # Adapter/Quality trimming using fastp
 │   ├── 02_alignment.sh        # BWA-MEM and Samtools
 │   ├── 03_variant_calling.sh  # BCFtools mpileup & call
 │   ├── 04_consensus.sh        # BCFtools consensus
 │   └── 05_msa.sh              # MAFFT alignment
+│
+├── 00_data/                   # IMMUTABLE INPUT DATA (Never edit files here)
+│   ├── raw_reads/             # Raw paired-end FASTQ files (e.g., sample_R1.fastq.gz)
+│   └── reference/             # Reference genome (reference.fasta) and optional GFF3
 │
 ├── 02_results/                # ALL GENERATED OUTPUTS
 │   ├── 01_qc/                 # HTML QC reports
@@ -37,7 +37,6 @@ genomic_pipeline/
 │   └── 06_msa/                # Final multiple sequence alignment.fasta
 │
 └── 03_logs/                   # Execution logs (optional)
-
 Setup Command
 mkdir -p genomic_pipeline/{00_data/{raw_reads,reference},01_scripts,02_results/{01_qc,02_trimmed,03_alignment,04_variants,05_consensus,06_msa},03_logs}
 
